@@ -208,6 +208,17 @@
         .wip-backed i { color: var(--primary-mid); }
         .wip-site-link { border: 1px solid var(--primary-mid); color: var(--primary-mid); font-weight: 700; transition: background-color 0.2s, color 0.2s; }
         .wip-site-link:hover { background: var(--primary-mid); color: #fff; }
+        .wip-section { margin-top: 26px; text-align: left; }
+        .wip-section h2 { font-size: 1rem; font-weight: 800; color: var(--primary-dark); margin-bottom: 8px; text-align: center; }
+        .wip-section-intro { font-size: 0.92rem; line-height: 1.55; color: var(--text-secondary); text-align: center; margin-bottom: 14px; }
+        .wip-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .wip-stat { background: var(--bg-page); border: 1px solid var(--shadow-color); border-radius: 12px; padding: 10px 12px; text-align: center; }
+        .wip-stat strong { display: block; font-size: 1.05rem; color: var(--primary-mid); white-space: nowrap; }
+        .wip-stat span { display: block; margin-top: 3px; font-size: 0.75rem; line-height: 1.35; color: var(--text-secondary); }
+        .wip-section .wip-bullets { margin-top: 16px; }
+        .wip-section .wip-bullets b { color: var(--primary-dark); }
+        .wip-credit { margin-top: 12px; font-size: 0.78rem; line-height: 1.5; color: var(--text-secondary); text-align: center; }
+        .wip-credit a { color: var(--primary-mid); font-weight: 700; border-bottom: 1px dashed var(--primary-mid); }
         .wip-progress { margin-top: 26px; text-align: left; }
         .wip-progress h2 { font-size: 1rem; font-weight: 800; color: var(--primary-dark); margin-bottom: 12px; text-align: center; }
         .wip-progress-grid { display: grid; gap: 12px; }
@@ -794,11 +805,34 @@
                 <ul class="wip-bullets">
                     <li>Designing the differential bootstrapped sample-and-hold analog side for a 12-bit SAR ADC, including schematic capture, simulation, and layout using Cadence Virtuoso, and defining the MOSFET sizes considering a 12.8&nbsp;pF total-capacitance CDAC.</li>
                 </ul>
-                <div class="wip-progress">
-                    <h2><i class="fas fa-camera"></i> Progress Snapshot (Cadence Virtuoso)</h2>
-                    <div class="wip-progress-grid">
-                        <figure><img src="assets/img/projects/sar-adc/cadence-schematic.png" alt="Cadence Virtuoso SAR ADC schematic" onclick="openImageModal(this.src)"><figcaption>Bootstrapped sample-and-hold switch schematic for the SAR ADC</figcaption></figure>
+                <div class="wip-section">
+                    <h2><i class="fas fa-wave-square"></i> Sample-and-Hold Progress</h2>
+                    <p class="wip-section-intro">Sizing the sampling switch and verifying the full bootstrapped S&amp;H in SkyWater sky130 with Cadence ADE Explorer and Spectre, for a 12-bit, 10&nbsp;kS/s ADC with a ±1.8&nbsp;V differential input.</p>
+                    <div class="wip-stats">
+                        <div class="wip-stat"><strong>&asymp;&nbsp;92&nbsp;dB</strong><span>SNDR, about 15 effective bits (ideal 12-bit: 74&nbsp;dB)</span></div>
+                        <div class="wip-stat"><strong>0.5&nbsp;/&nbsp;0.30&nbsp;&micro;m</strong><span>Final W/L of the main switch NM2</span></div>
+                        <div class="wip-stat"><strong>10.4&nbsp;pA</strong><span>Worst leakage, 6&times; under the 61&nbsp;pA limit</span></div>
+                        <div class="wip-stat"><strong>6.91&nbsp;k&Omega;</strong><span>Worst R<sub>on</sub>, 10&times; under the 67&nbsp;k&Omega; limit</span></div>
                     </div>
+                    <ul class="wip-bullets">
+                        <li><b>Set the limits:</b> each error had to stay under &frac12;&nbsp;LSB (0.44&nbsp;mV). Settling 9&tau; in the 7.7&nbsp;&micro;s track gave R<sub>on</sub>&nbsp;&le;&nbsp;67&nbsp;k&Omega;, and droop over the 92&nbsp;&micro;s hold gave leakage &le;&nbsp;61&nbsp;pA.</li>
+                        <li><b>Sized the switch:</b> the first pass had ~85&times; more speed than needed, so I traded it for leakage. Doubling L to 300&nbsp;nm cut hot leakage from 57.7 to 12.3&nbsp;pA, and halving W lowered leakage and charge injection further.</li>
+                        <li><b>Debugged the first run:</b> the switch never turned on. The netlist showed a case-sensitive &ldquo;vdd&rdquo; label split from the VDD pin and a floating PM0 gate; fixing both made it track and hold.</li>
+                        <li><b>Fixed a corner failure:</b> at the fast-slow, 85&nbsp;&deg;C corner, ~30&nbsp;nA of leakage drained the bootstrap (HD2 &minus;52&nbsp;dBc). A 5&times; larger C0 and 300&nbsp;nm helper devices restored a flat 1.79&nbsp;V gate drive and HD2 of &minus;93.6&nbsp;dBc.</li>
+                        <li><b>Verified differential:</b> two cells driven with opposite sines cancel HD2 to below &minus;145&nbsp;dBc, leaving HD3 &le;&nbsp;&minus;100&nbsp;dBc at the fastest input.</li>
+                    </ul>
+                </div>
+                <div class="wip-progress">
+                    <h2><i class="fas fa-camera"></i> Simulation Snapshots</h2>
+                    <div class="wip-progress-grid">
+                        <figure><img src="assets/img/projects/sar-adc/sh-final-circuit.png" alt="Final sized bootstrapped switch circuit" onclick="openImageModal(this.src)"><figcaption>Final sized bootstrapped switch (W/L in &micro;m)</figcaption></figure>
+                        <figure><img src="assets/img/projects/sar-adc/sim-sine-sampling.jpg" alt="Transient simulation of the S&amp;H sampling a sine" onclick="openImageModal(this.src)"><figcaption>Transient: vout holds a flat sample of the sine every 100&nbsp;&micro;s</figcaption></figure>
+                        <figure><img src="assets/img/projects/sar-adc/sim-fft.jpg" alt="FFT of the sampled output" onclick="openImageModal(this.src)"><figcaption>FFT of 64 samples: HD2 &asymp; &minus;95&nbsp;dB, HD3 &asymp; &minus;120&nbsp;dB</figcaption></figure>
+                        <figure><img src="assets/img/projects/sar-adc/sim-corner-leak.jpg" alt="Bootstrap gate voltage sagging at the fs 85 C corner" onclick="openImageModal(this.src)"><figcaption>Corner bug: bootstrap gate sags 1&nbsp;V at fs, 85&nbsp;&deg;C (before the fix)</figcaption></figure>
+                        <figure><img src="assets/img/projects/sar-adc/sim-differential.jpg" alt="Differential input and sampled output" onclick="openImageModal(this.src)"><figcaption>Differential S&amp;H at 1.09 and 4.84&nbsp;kHz inputs</figcaption></figure>
+                        <figure><img src="assets/img/projects/sar-adc/cadence-schematic.png" alt="Cadence Virtuoso sky130 schematic" onclick="openImageModal(this.src)"><figcaption>sky130 schematic in Virtuoso, before sizing</figcaption></figure>
+                    </div>
+                    <p class="wip-credit">Topology adapted from M. Aldacher&rsquo;s <a href="https://github.com/muhammadaldacher/Analog-Design-of-Asynchronous-SAR-ADC" target="_blank" rel="noopener">asynchronous SAR ADC</a> reference design, rebuilt in sky130.</p>
                 </div>
                 <div><span class="wip-footnote"><i class="fas fa-camera"></i> Will add more details and pictures with time</span></div>
             </div>
