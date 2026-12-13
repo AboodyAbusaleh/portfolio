@@ -235,6 +235,7 @@
         .myc-logo-plaque { display: inline-block; background: #fff; border-radius: 16px; padding: 12px 22px; box-shadow: 0 10px 28px var(--shadow-color); margin-bottom: 22px; }
         .myc-logo-plaque img { display: block; width: 260px; max-width: 100%; height: auto; }
         .myc-title { font-size: 2.3rem; line-height: 1.15; font-weight: 800; color: var(--primary-dark); margin: 0 0 12px; }
+        .myc-tagline { font-size: 1.15rem; font-weight: 700; color: #a8845a; letter-spacing: 0.3px; margin: -4px 0 12px; }
         .myc-role { color: var(--text-secondary); font-size: 0.95rem; line-height: 1.6; font-weight: 500; }
         .myc-chips { justify-content: flex-start; }
         .myc-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 22px; }
@@ -621,7 +622,7 @@
                     <div class="project-visual myc-card-logo"><img src="assets/img/projects/mycsology/logo-mark-sm.png" alt="Mycsology Foods logo"></div>
                     <div class="project-content">
                         <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 5px;"><h3 style="margin: 0;">Mycsology Foods</h3><span class="myc-done-badge"><i class="fas fa-circle-check"></i> Delivered</span></div>
-                        <p>Built a closed-loop temperature and humidity controlled benchtop fermentation chamber for our client Mycsology Foods, a startup backed by NASA and Princeton.</p>
+                        <p>Built Fermsyc, a closed-loop temperature and humidity controlled benchtop fermentation chamber, for our client Mycsology Foods, a startup backed by NASA and Princeton.</p>
                     </div>
                     <i class="fas fa-chevron-right" style="color: var(--text-secondary);"></i>
                 </div>
@@ -854,11 +855,12 @@
                 <!-- Hero -->
                 <section class="myc-hero">
                     <div class="myc-hero-photo" onclick="openImageModal('assets/img/projects/mycsology/chamber-front.jpg')">
-                        <img src="assets/img/projects/mycsology/chamber-front.jpg" alt="The finished fermentation chamber with its door open, showing the three-tray rack">
+                        <img src="assets/img/projects/mycsology/chamber-front.jpg" alt="Fermsyc with its door open, showing the three-tray rack">
                     </div>
                     <div class="myc-hero-text">
                         <div class="myc-logo-plaque"><img src="assets/img/projects/mycsology/logo-wordmark.png" alt="Mycsology Foods"></div>
-                        <h1 class="myc-title">Benchtop Fermentation Chamber</h1>
+                        <h1 class="myc-title">Fermsyc</h1>
+                        <div class="myc-tagline">Benchtop Fermentation Chamber</div>
                         <div class="myc-role">Hardware Engineer &middot; Actuators Subsystem<br>Generate Product Development Studio &middot; Sept &ndash; Dec 2026</div>
                         <div class="wip-backers myc-chips">
                             <span class="wip-backed"><i class="fas fa-handshake"></i> Client project</span>
@@ -875,7 +877,7 @@
                 <!-- Overview -->
                 <section class="myc-section">
                     <h3 class="modal-subtitle">Project Overview</h3>
-                    <p class="modal-text">Mycsology Foods uses solid-state fermentation to turn chickpeas into clean-label, nutrient-dense food ingredients. Over a semester at Generate, our team of electrical, mechanical, and firmware engineers designed and built them a self-contained benchtop fermenter. It levels the substrate across three stainless trays, then holds temperature and humidity through multi-day incubation cycles while logging every reading to an SD card, so the client gets consistent batches and the data they need to scale up.</p>
+                    <p class="modal-text">Mycsology Foods uses solid-state fermentation to turn chickpeas into clean-label, nutrient-dense food ingredients. Over a semester at Generate, our team of electrical, mechanical, and firmware engineers designed and built them Fermsyc, a self-contained benchtop fermenter. It levels the substrate across three stainless trays, then holds temperature and humidity through multi-day incubation cycles while logging every reading to an SD card, so the client gets consistent batches and the data they need to scale up.</p>
                     <div class="myc-stats">
                         <div class="myc-stat"><strong>Ambient&ndash;40&nbsp;&deg;C</strong><span>Closed-loop chamber temperature</span></div>
                         <div class="myc-stat"><strong>60&ndash;90%&nbsp;RH</strong><span>Humidity window for substrate growth</span></div>
@@ -950,7 +952,7 @@
                 <section class="myc-section">
                     <h3 class="modal-subtitle">The Build</h3>
                     <div class="myc-gallery">
-                        <figure><img src="assets/img/projects/mycsology/exterior.jpg" alt="Finished fermenter with the acrylic door closed" onclick="openImageModal(this.src)"><figcaption>The finished unit</figcaption></figure>
+                        <figure><img src="assets/img/projects/mycsology/exterior.jpg" alt="The finished Fermsyc with the acrylic door closed" onclick="openImageModal(this.src)"><figcaption>The finished Fermsyc</figcaption></figure>
                         <figure><img src="assets/img/projects/mycsology/control-panel.jpg" alt="Control panel with displays, LEDs, knob, and MIX/INCUBATE buttons" onclick="openImageModal(this.src)"><figcaption>Control panel: displays, knob, MIX / INCUBATE</figcaption></figure>
                         <figure><img src="assets/img/projects/mycsology/humidifier-drawer.jpg" alt="Pulling out the humidifier drawer" onclick="openImageModal(this.src)"><figcaption>Pull-out wick-filter humidifier drawer</figcaption></figure>
                         <figure><img src="assets/img/projects/mycsology/tray-rack-leveler.jpg" alt="Removable three-tray rack with the leveler blade" onclick="openImageModal(this.src)"><figcaption>Three-tray stainless rack and leveler blade</figcaption></figure>
