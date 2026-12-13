@@ -283,6 +283,24 @@
         .myc-timeline li:last-child::before { background: #a8845a; }
         .myc-date { font-weight: 800; color: var(--primary-dark); font-size: 0.95rem; }
         .myc-step { font-size: 0.82rem; color: var(--text-secondary); line-height: 1.35; max-width: 120px; }
+        .myc-detail .myc-photo.fit { object-fit: contain; background: #fff; padding: 8px; }
+        .myc-detail .detail-image.wide { flex-basis: 380px; }
+        .myc-detail .detail-image.wide .myc-photo { aspect-ratio: 16 / 10; }
+        /* River Gauge page: same layout, blue accent */
+        .rg-page .myc-tagline, .rg-page .myc-feature i, .rg-page .myc-detail-title i { color: #2b7bb9; }
+        .rg-page .myc-feature i { background: rgba(43, 123, 185, 0.14); }
+        body.dark-mode .rg-page .myc-tagline, body.dark-mode .rg-page .myc-feature i, body.dark-mode .rg-page .myc-detail-title i { color: #63b3ed; }
+        .youtube-btn.myc-btn.rg-btn { background: linear-gradient(135deg, #1a6fa8, #2980b9); box-shadow: 0 8px 20px rgba(41, 128, 185, 0.35); }
+        .rg-banner { position: relative; width: 100%; height: 150px; border-radius: 20px; overflow: hidden; margin-bottom: 40px; background: linear-gradient(180deg, #0d2137 0%, #1a4a72 40%, #1e6fa8 70%, #2980b9 100%); box-shadow: 0 12px 34px rgba(41, 128, 185, 0.35); }
+        .rg-banner canvas { width: 100%; height: 100%; display: block; }
+        .rg-banner-text { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; text-align: center; padding: 0 12px; }
+        .rg-banner-title { color: rgba(255,255,255,0.95); font-size: 1.5rem; font-weight: 800; letter-spacing: 2px; text-shadow: 0 2px 12px rgba(0,0,0,0.5); }
+        .rg-banner-sub { color: rgba(174,203,235,0.9); font-size: 0.82rem; font-weight: 600; margin-top: 5px; letter-spacing: 1.5px; }
+        .myc-hero-photo.rg-hero-photo { aspect-ratio: 1400 / 1129; }
+        .rg-diagram { margin: 10px 0 18px; background: #fff; border: 1px solid var(--shadow-color); border-radius: 16px; overflow: hidden; box-shadow: 0 10px 24px var(--shadow-color); cursor: zoom-in; }
+        .rg-diagram img { display: block; width: 100%; height: auto; padding: 14px; transition: transform 0.4s; }
+        .rg-diagram:hover img { transform: scale(1.02); }
+        .rg-diagram figcaption { padding: 9px 12px; font-size: 0.8rem; color: var(--text-secondary); background: var(--bg-page); border-top: 1px solid var(--shadow-color); }
         @media (max-width: 900px) {
             .modal-inner-container.myc-page { padding: 70px 24px 50px; }
             .myc-hero { grid-template-columns: 1fr; gap: 28px; text-align: center; }
@@ -314,6 +332,10 @@
             .myc-timeline li { padding: 0 0 0 36px; align-items: flex-start; }
             .myc-timeline li::before { top: 2px; left: 0; }
             .myc-step { max-width: none; }
+            .rg-banner { height: 110px; margin-bottom: 28px; }
+            .rg-banner-title { font-size: 1.1rem; letter-spacing: 1.5px; }
+            .rg-banner-sub { font-size: 0.68rem; }
+            .rg-diagram img { padding: 6px; }
         }
         .wip-section .wip-bullets { margin-top: 16px; }
         .wip-section .wip-bullets b { color: var(--primary-dark); }
@@ -634,7 +656,7 @@
                 </div>
                 <div class="project-card fade-in-card" onclick="openProject('river')">
                     <div class="project-visual"><i class="fas fa-water"></i></div>
-                    <div class="project-content"><h3>River Gauge System</h3><p>Collaborative low‑power water‑level telemetry using nRF54L15 MCU, pressure sensors, and public web logging.</p></div>
+                    <div class="project-content"><h3>River Gauge</h3><p>Low-cost, battery-powered flood gauge for rural Maine rivers that sends water levels over LoRa to a public dashboard. I designed the nRF54L15 MCU subsystem.</p></div>
                     <i class="fas fa-chevron-right" style="color: var(--text-secondary);"></i>
                 </div>
                 <div class="project-card fade-in-card" onclick="openProject('mira')">
@@ -1160,93 +1182,123 @@
 
         <!-- ===== RIVER PROJECT ===== -->
         <div id="data-river">
-            <div class="modal-inner-container" style="max-width:860px; margin:0 auto; padding:40px 30px; display:flex; flex-direction:column; align-items:center;">
-                <!-- River Animation Banner -->
-                <div style="width:100%;border-radius:16px;overflow:hidden;position:relative;height:165px;background:linear-gradient(180deg,#0d2137 0%,#1a4a72 40%,#1e6fa8 70%,#2980b9 100%);box-shadow:0 8px 30px rgba(41,128,185,0.4);margin-bottom:36px;">
-                    <canvas id="riverCanvas" width="1200" height="165" style="width:100%;height:100%;display:block;"></canvas>
-                    <div style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);text-align:center;pointer-events:none;">
-                        <div style="color:rgba(255,255,255,0.95);font-size:1.5rem;font-weight:800;letter-spacing:2px;text-shadow:0 2px 12px rgba(0,0,0,0.5);">RIVER GAUGE SYSTEM</div>
-                        <div style="color:rgba(174,203,235,0.9);font-size:0.82rem;font-weight:600;margin-top:5px;letter-spacing:1.5px;">LIVE WATER LEVEL MONITORING</div>
+            <div class="modal-inner-container myc-page rg-page">
+                <!-- Animated banner -->
+                <section class="rg-banner">
+                    <canvas id="riverCanvas" width="1200" height="165"></canvas>
+                    <div class="rg-banner-text">
+                        <div class="rg-banner-title">RIVER GAUGE SYSTEM</div>
+                        <div class="rg-banner-sub">LIVE WATER LEVEL MONITORING</div>
                     </div>
-                </div>
+                </section>
 
-                <h1 style="color:var(--primary-dark);font-size:2.2rem;font-weight:800;margin-bottom:10px;text-align:center;">River Gauge System</h1>
-                <div style="text-align:center;margin-bottom:36px;">
-                    <a href="https://rivergauge.vercel.app/dashboard" target="_blank" class="youtube-btn" style="background:linear-gradient(135deg,#1a6fa8,#2980b9);box-shadow:0 8px 20px rgba(41,128,185,0.35);">
-                        <i class="fas fa-water"></i> Live Dashboard
-                    </a>
-                </div>
-
-                <div style="width:100%;margin-bottom:36px;">
-                    <h3 class="modal-subtitle" style="text-align:center;margin-bottom:14px;">Project Overview</h3>
-                    <p class="modal-text" style="margin:0 auto;">
-                        Working in a team of electrical and mechanical engineers to develop an advanced river gauge utilizing pressure sensors transmitting data to a public access website monitoring the water levels in regular intervals.
-                    </p>
-                </div>
-
-                <div style="width:100%;margin-bottom:36px;">
-                    <h3 class="modal-subtitle" style="text-align:center;margin-bottom:14px;">MCU Subsystem Design</h3>
-                    <p class="modal-text" style="margin:0 auto 20px auto;">
-                        Responsible for the MCU subsystem designing the schematics for the low power consumption nRF54L15 as well as the PCB layout on Altium utilizing communication protocols such as SPI and SWD to flash it through an interfaced debugger.
-                    </p>
-                    <div class="tech-gallery-large">
-                        <div class="tech-gallery-item">
-                            <img src="assets/img/projects/river/mcu-schematics.png" alt="MCU Schematics" style="cursor:pointer;" onclick="openImageModal('assets/img/projects/river/mcu-schematics.png')">
-                            <div class="caption">MCU Schematics</div>
+                <!-- Hero -->
+                <section class="myc-hero">
+                    <div class="myc-hero-photo rg-hero-photo" onclick="openImageModal('assets/img/projects/river/field-install.jpg')">
+                        <img src="assets/img/projects/river/field-install.jpg" alt="The River Gauge frame and electronics enclosure set up on a riverbank">
+                    </div>
+                    <div class="myc-hero-text">
+                        <h1 class="myc-title">River Gauge</h1>
+                        <div class="myc-tagline">Low-Power LoRa Flood Monitoring</div>
+                        <div class="myc-role">Hardware Engineer &middot; MCU Subsystem<br>Generate Product Development Studio &middot; Jan &ndash; Apr 2026</div>
+                        <div class="wip-backers myc-chips">
+                            <span class="wip-backed"><i class="fas fa-handshake"></i> Client project</span>
+                            <span class="wip-backed"><i class="fas fa-location-dot"></i> Built for rivers in rural <strong>Maine</strong></span>
                         </div>
-                        <div class="tech-gallery-item">
-                            <img src="assets/img/projects/river/mcu-pcb-layout.png" alt="PCB Layout" style="cursor:pointer;" onclick="openImageModal('assets/img/projects/river/mcu-pcb-layout.png')">
-                            <div class="caption">PCB Layout</div>
+                        <div class="myc-actions">
+                            <a href="https://rivergauge.vercel.app/dashboard" target="_blank" rel="noopener" class="youtube-btn myc-btn rg-btn"><i class="fas fa-water"></i> Live Dashboard</a>
                         </div>
                     </div>
-                </div>
+                </section>
 
-                <div style="width:100%;margin-bottom:36px;">
-                    <h3 class="modal-subtitle" style="text-align:center;margin-bottom:14px;">PCB Debugging & Verification</h3>
-                    <p class="modal-text" style="margin:0 auto 14px auto;">
-                        Upon arrival of the manufactured PCB, I performed comprehensive debugging and validation using industry-standard test equipment:
-                    </p>
-                    <ul class="modal-text" style="margin:0 auto 20px auto;list-style-type:disc;padding-left:20px;">
-                        <li><strong>Multimeter Testing:</strong> Verified power rail voltages (3.3V, 5V, and ground continuity) across all supply nodes. Measured impedance of critical traces and validated proper component placement by checking solder joint resistance.</li>
-                        <li><strong>Oscilloscope Analysis:</strong> Captured and analyzed SPI clock signals to ensure proper timing and voltage levels. Verified SPI communication waveforms for sensor data lines. Tested PWM outputs and confirmed signal integrity with rise/fall times within specification.</li>
-                    </ul>
-                    <div class="tech-gallery" style="max-width:300px;margin:0 auto;">
-                        <div class="tech-gallery-item">
-                            <img src="assets/img/projects/river/pcb-3d-render.png" alt="PCB 3D Render" style="cursor:pointer;" onclick="openImageModal('assets/img/projects/river/pcb-3d-render.png')">
-                            <div class="caption">3D PCB Visualization</div>
+                <!-- Overview -->
+                <section class="myc-section">
+                    <h3 class="modal-subtitle">Project Overview</h3>
+                    <p class="modal-text">Small rivers in rural Maine often have no flood monitoring because commercial gauges are expensive to install and maintain, and cheaper options don't survive the weather or report in real time. Our team of electrical, mechanical, and software engineers built a low-cost, autonomous gauge. A pressure sensor anchored in the riverbed measures water level, a battery-powered board on the bank sends readings over LoRa, and anyone can check the river on a public website.</p>
+                    <div class="myc-stats">
+                        <div class="myc-stat"><strong>~2&nbsp;km</strong><span>LoRa link from gauge to gateway</span></div>
+                        <div class="myc-stat"><strong>~4 months</strong><span>On AA batteries between swaps</span></div>
+                        <div class="myc-stat"><strong>nRF54L15</strong><span>128&nbsp;MHz Cortex-M33, nA-level sleep</span></div>
+                        <div class="myc-stat"><strong>915&nbsp;MHz</strong><span>LoRaWAN uplinks via ChirpStack</span></div>
+                        <div class="myc-stat"><strong>2.5&nbsp;&times;&nbsp;4&nbsp;in</strong><span>Custom control PCB in Altium</span></div>
+                        <div class="myc-stat"><strong>IP65</strong><span>Target rating for the sealed enclosure</span></div>
+                    </div>
+                </section>
+
+                <!-- How it works -->
+                <section class="myc-section">
+                    <h3 class="modal-subtitle">How It Works</h3>
+                    <figure class="rg-diagram" onclick="openImageModal('assets/img/projects/river/block-diagram.png')">
+                        <img src="assets/img/projects/river/block-diagram.png" alt="River Gauge master block diagram: battery, power, level sensor, nRF54L15, LoRa, gateway, and web stack">
+                        <figcaption>System block diagram, from the batteries and sensor to the public website</figcaption>
+                    </figure>
+                    <div class="myc-features">
+                        <div class="myc-feature"><i class="fas fa-gauge-high"></i><h4>Sense</h4><p>A vented pressure sensor sits in a welded steel enclosure on the riverbed. A boost converter powers it at 12&nbsp;V, and its current output is converted to a voltage the MCU can read.</p></div>
+                        <div class="myc-feature"><i class="fas fa-microchip"></i><h4>Process</h4><p>The nRF54L15 sleeps almost all the time. On a schedule it wakes, samples the sensor, converts pressure to water level, and goes back to sleep.</p></div>
+                        <div class="myc-feature"><i class="fas fa-tower-broadcast"></i><h4>Transmit</h4><p>A LoRa radio module on the board sends each reading as a LoRaWAN uplink to a gateway inside a nearby building.</p></div>
+                        <div class="myc-feature"><i class="fas fa-chart-line"></i><h4>Publish</h4><p>ChirpStack forwards the packets to a back-end API and Postgres database, which feed the public dashboard.</p></div>
+                    </div>
+                </section>
+
+                <!-- My role -->
+                <section class="myc-section">
+                    <h3 class="modal-subtitle">My Role: MCU Subsystem</h3>
+                    <p class="modal-text">I owned the board's brain: the nRF54L15 schematic and layout, getting the assembled PCB to life on the bench, and the LoRaWAN link to the server.</p>
+
+                    <div class="project-detail-section myc-detail">
+                        <div class="detail-image wide"><img src="assets/img/projects/river/mcu-schematics.png" class="project-detail-img myc-photo fit" alt="nRF54L15 MCU schematic in Altium" onclick="openImageModal(this.src)"></div>
+                        <div class="detail-text">
+                            <h4 class="myc-detail-title"><i class="fas fa-diagram-project"></i> nRF54L15 Schematic</h4>
+                            <p>Designed the MCU schematic in Altium around the low-power nRF54L15. It drives the LoRa module over SPI with dedicated chip-select, BUSY, DIO1, and RESET lines, reads the level sensor through an analog input, and enables the sensor's 12&nbsp;V boost only when sampling. An SWD header flashes it through an external debugger.</p>
                         </div>
                     </div>
-                </div>
 
-                <div style="width:100%;margin-bottom:36px;">
-                    <h3 class="modal-subtitle" style="text-align:center;margin-bottom:14px;">LoRa Gateway & Data Transmission</h3>
-                    <p class="modal-text" style="margin:0 auto 14px auto;">
-                        Established LoRa wide-area network connectivity for remote data collection from river monitoring stations:
-                    </p>
-                    <ul class="modal-text" style="margin:0 auto 0 auto;list-style-type:disc;padding-left:20px;">
-                        <li><strong>Gateway Configuration:</strong> Set up the LoRaWAN gateway with proper region settings and frequency band alignment. Configured server-side connections on ChirpStack to enable communication with end devices.</li>
-                        <li><strong>Packet Reception & Processing:</strong> Implemented firmware to transmit water level sensor readings via LoRa protocol at configured intervals. Verified successful packet arrival and confirmed data integrity.</li>
-                    </ul>
-                </div>
-
-                <div style="width:100%;margin-bottom:36px;">
-                    <h3 class="modal-subtitle" style="text-align:center;margin-bottom:14px;">Project Gallery</h3>
-                    <div class="tech-gallery">
-                        <div class="tech-gallery-item">
-                            <img src="assets/img/projects/river/river-installation.png" alt="River Site Installation" style="cursor:pointer;" onclick="openImageModal('assets/img/projects/river/river-installation.png')">
-                            <div class="caption">Field Installation</div>
-                        </div>
-                        <div class="tech-gallery-item">
-                            <img src="assets/img/projects/river/data-logging.png" alt="Data Logging" style="cursor:pointer;" onclick="openImageModal('assets/img/projects/river/data-logging.png')">
-                            <div class="caption">Web Data Logger</div>
-                        </div>
-                        <div class="tech-gallery-item">
-                            <img src="assets/img/projects/river/assembled-pcb.png" alt="Real PCB" style="cursor:pointer;" onclick="openImageModal('assets/img/projects/river/assembled-pcb.png')">
-                            <div class="caption">Manufactured PCB</div>
+                    <div class="project-detail-section reverse myc-detail">
+                        <div class="detail-image"><img src="assets/img/projects/river/mcu-pcb-layout.png" class="project-detail-img myc-photo fit" alt="PCB layout in Altium" onclick="openImageModal(this.src)"></div>
+                        <div class="detail-text">
+                            <h4 class="myc-detail-title"><i class="fas fa-layer-group"></i> PCB Layout</h4>
+                            <p>Laid out the MCU section of the 2.5&nbsp;&times;&nbsp;4&nbsp;in board in Altium alongside the power, sensor, and radio sections, which share one board that mounts inside the enclosure on four M2 screws.</p>
                         </div>
                     </div>
-                </div>
 
+                    <div class="project-detail-section myc-detail">
+                        <div class="detail-image"><img src="assets/img/projects/river/assembled-pcb.png" class="project-detail-img myc-photo" alt="The assembled River Gauge PCB" onclick="openImageModal(this.src)"></div>
+                        <div class="detail-text">
+                            <h4 class="myc-detail-title"><i class="fas fa-screwdriver-wrench"></i> Bring-Up &amp; Debugging</h4>
+                            <p>Brought up and debugged the assembled PCB. I checked the voltage rails and probed the SPI signals with a multimeter and oscilloscope, then soldered and desoldered to replace faulty SMD parts until the board worked.</p>
+                        </div>
+                    </div>
+
+                    <div class="project-detail-section reverse myc-detail">
+                        <div class="detail-image wide"><img src="assets/img/projects/river/data-logging.png" class="project-detail-img myc-photo fit" alt="ChirpStack showing uplinks arriving from the gauge" onclick="openImageModal(this.src)"></div>
+                        <div class="detail-text">
+                            <h4 class="myc-detail-title"><i class="fas fa-tower-broadcast"></i> LoRaWAN Gateway</h4>
+                            <p>Set up the LoRaWAN gateway with the correct region settings and frequency band, and configured the server side in ChirpStack so the board's uplinks reach the database that updates the dashboard.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Build -->
+                <section class="myc-section">
+                    <h3 class="modal-subtitle">The Build</h3>
+                    <div class="myc-eda">
+                        <figure class="myc-eda-wide"><img src="assets/img/projects/river/pcb-3d-board.jpg" alt="3D render of the River Gauge PCB" onclick="openImageModal(this.src)"><figcaption>Control board in 3D, with the 915&nbsp;MHz antenna along the top</figcaption></figure>
+                        <figure class="myc-eda-wide"><img src="assets/img/projects/river/onshore-cad.jpg" alt="CAD of the onshore frame and enclosure" onclick="openImageModal(this.src)"><figcaption>Onshore assembly: aluminum frame, chain anchors, and enclosure</figcaption></figure>
+                        <figure><img src="assets/img/projects/river/enclosure-cad.jpg" alt="Electronics enclosure CAD" onclick="openImageModal(this.src)"><figcaption>Gasket-sealed PETG electronics enclosure</figcaption></figure>
+                        <figure><img src="assets/img/projects/river/sensor-enclosure.jpg" alt="Riverbed sensor enclosure CAD" onclick="openImageModal(this.src)"><figcaption>Welded steel sensor enclosure</figcaption></figure>
+                        <figure><img src="assets/img/projects/river/riverbed-anchor.jpg" alt="Helical riverbed anchors with baseplate" onclick="openImageModal(this.src)"><figcaption>Helical riverbed anchors</figcaption></figure>
+                        <figure><img src="assets/img/projects/river/river-installation.png" alt="River Gauge on display at the showcase" onclick="openImageModal(this.src)"><figcaption>At the final showcase</figcaption></figure>
+                    </div>
+                </section>
+
+                <!-- Lessons -->
+                <section class="myc-section">
+                    <h3 class="modal-subtitle">Lessons Learned</h3>
+                    <div class="myc-features">
+                        <div class="myc-feature"><i class="fas fa-code-branch"></i><h4>Plan the SPI bus early</h4><p>The radio's SPI bus ended up on the nRF54L15's second SPI channel, so UART had to be disabled to use it. On the next revision I'd put the whole SPI bus on the first channel.</p></div>
+                        <div class="myc-feature"><i class="fas fa-person-hiking"></i><h4>Test in the real river</h4><p>The first riverbed anchors were rebar stakes, which pulled straight out of the gravel at our Burlington, MA test site. Field testing is what pushed the team to screw-in helical anchors.</p></div>
+                    </div>
+                </section>
             </div>
         </div>
 
