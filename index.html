@@ -300,6 +300,37 @@
         .rg-diagram { margin: 10px 0 18px; background: #fff; border: 1px solid var(--shadow-color); border-radius: 16px; overflow: hidden; box-shadow: 0 10px 24px var(--shadow-color); cursor: zoom-in; }
         .rg-diagram img { display: block; width: 100%; height: auto; padding: 14px; transition: transform 0.4s; }
         .rg-diagram:hover img { transform: scale(1.02); }
+        /* Forge / CaeSAR page: orange accent */
+        .fg-page .myc-tagline, .fg-page .myc-feature i, .fg-page .myc-detail-title i { color: #d9661a; }
+        .fg-page .myc-feature i { background: rgba(217, 102, 26, 0.13); }
+        body.dark-mode .fg-page .myc-tagline, body.dark-mode .fg-page .myc-feature i, body.dark-mode .fg-page .myc-detail-title i { color: #f6995c; }
+        .myc-hero-photo.fg-hero-photo { aspect-ratio: 514 / 509; }
+        .myc-logo-plaque.fg-plaque { background: #f4ecdc; padding: 8px; }
+        .myc-logo-plaque.fg-plaque img { width: 150px; border-radius: 10px; }
+        .fg-chart-wrap { align-items: stretch; }
+        .fg-chart { width: 100%; background: #fff; border-radius: 14px; padding: 14px 14px 10px; display: flex; flex-direction: column; color: #334155; }
+        .fg-chart-title { font-size: 0.82rem; font-weight: 700; text-align: center; margin-bottom: 8px; }
+        .fg-chart-plot { position: relative; height: 200px; display: flex; align-items: flex-end; justify-content: space-around; border-bottom: 2px solid #cbd5e1; }
+        .fg-bar { width: 22%; background: #94a3b8; border-radius: 6px 6px 0 0; position: relative; }
+        .fg-bar.pick { background: #d9661a; }
+        .fg-bar b { position: absolute; top: 6px; left: 0; right: 0; text-align: center; font-size: 0.78rem; color: #fff; }
+        .fg-limit { position: absolute; left: 0; right: 0; border-top: 2px dashed #dc2626; }
+        .fg-limit span { position: absolute; right: 0; top: -17px; background: #fff; padding: 0 3px; font-size: 0.7rem; font-weight: 700; color: #dc2626; }
+        .fg-chart-x { display: flex; justify-content: space-around; font-size: 0.78rem; margin-top: 6px; }
+        .fg-table-wrap { overflow-x: auto; border-radius: 16px; border: 1px solid var(--shadow-color); box-shadow: 0 10px 24px var(--shadow-color); }
+        .fg-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 0.92rem; background: var(--bg-card); }
+        .fg-table th { background: var(--primary-dark); color: #fff; padding: 11px 14px; font-weight: 700; }
+        body.dark-mode .fg-table th { background: #2d3748; }
+        .fg-table td { padding: 10px 14px; border-top: 1px solid var(--shadow-color); color: var(--text-secondary); }
+        .fg-table td:first-child { color: var(--text-primary); font-weight: 600; }
+        .fg-table tbody tr:nth-child(even) td { background: var(--bg-page); }
+        .fg-pass { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; background: rgba(56, 161, 105, 0.14); color: #2f855a; }
+        body.dark-mode .fg-pass { color: #68d391; }
+        .fg-team { margin: 10px auto 18px; max-width: 620px; border-radius: 16px; overflow: hidden; box-shadow: 0 12px 28px var(--shadow-color); cursor: zoom-in; }
+        .fg-team img { display: block; width: 100%; height: auto; transition: transform 0.5s; }
+        .fg-team:hover img { transform: scale(1.03); }
+        .fg-team figcaption { padding: 9px 12px; font-size: 0.8rem; color: var(--text-secondary); background: var(--bg-page); }
+        .myc-features.fg-next { grid-template-columns: repeat(3, 1fr); }
         .rg-diagram figcaption { padding: 9px 12px; font-size: 0.8rem; color: var(--text-secondary); background: var(--bg-page); border-top: 1px solid var(--shadow-color); }
         @media (max-width: 900px) {
             .modal-inner-container.myc-page { padding: 70px 24px 50px; }
@@ -336,6 +367,9 @@
             .rg-banner-title { font-size: 1.1rem; letter-spacing: 1.5px; }
             .rg-banner-sub { font-size: 0.68rem; }
             .rg-diagram img { padding: 6px; }
+            .myc-features.fg-next { grid-template-columns: 1fr; }
+            .fg-table { font-size: 0.8rem; }
+            .fg-table th, .fg-table td { padding: 8px 9px; }
         }
         .wip-section .wip-bullets { margin-top: 16px; }
         .wip-section .wip-bullets b { color: var(--primary-dark); }
@@ -646,11 +680,11 @@
                     </div>
                     <i class="fas fa-chevron-right" style="color: var(--text-secondary);"></i>
                 </div>
-                <div class="project-card wip-card fade-in-card" onclick="openProject('silicon')">
+                <div class="project-card fade-in-card" onclick="openProject('silicon')">
                     <div class="project-visual"><i class="fas fa-microchip"></i></div>
                     <div class="project-content">
-                        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 5px;"><h3 style="margin: 0;">Mixed-Signal IC Design</h3><span class="wip-badge"><i class="fas fa-hard-hat"></i> Work in Progress</span></div>
-                        <p>Differential bootstrapped sample-and-hold design, simulation, and layout for a 12-bit SAR ADC on a 10-person mixed-signal IC design team.</p>
+                        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 5px;"><h3 style="margin: 0;">CaeSAR: Wearable Temperature Chip</h3></div>
+                        <p>Designed and verified the bootstrapped sample-and-hold for the 12-bit SAR ADC in a wearable chip that tracks body temperature for athletes and workers in the heat (&asymp;&nbsp;92&nbsp;dB SNDR in sky130).</p>
                     </div>
                     <i class="fas fa-chevron-right" style="color: var(--text-secondary);"></i>
                 </div>
@@ -1009,50 +1043,147 @@
 
         <!-- ===== SILICON TEAM (WIP) ===== -->
         <div id="data-silicon">
-            <div class="wip-mini">
-                <span class="cat-sleep-wrap">
-                    <img src="assets/img/ui/cat-working-light.gif" alt="Cat hard at work" class="construction-cat">
-                    <span class="zzz" aria-hidden="true">z</span>
-                    <span class="zzz" aria-hidden="true">z</span>
-                    <span class="zzz" aria-hidden="true">z</span>
-                </span>
-                <p class="construction-note">Still cooking &mdash; the cat is on it, just taking a nap...</p>
-                <h1>Silicon Team <span style="font-weight:600; color:var(--text-secondary);">/ Analog Hardware Engineer</span></h1>
-                <div class="wip-role">Forge Club &middot; Boston, MA &middot; Sept 2026 &ndash; Present</div>
-                <div style="margin-bottom: 18px;"><span class="wip-badge"><i class="fas fa-hard-hat"></i> Work in Progress</span></div>
-                <ul class="wip-bullets">
-                    <li>Designing the differential bootstrapped sample-and-hold analog side for a 12-bit SAR ADC, including schematic capture, simulation, and layout using Cadence Virtuoso, and defining the MOSFET sizes considering a 12.8&nbsp;pF total-capacitance CDAC.</li>
-                </ul>
-                <div class="wip-section">
-                    <h2><i class="fas fa-wave-square"></i> Sample-and-Hold Progress</h2>
-                    <p class="wip-section-intro">Sizing the sampling switch and verifying the full bootstrapped S&amp;H in SkyWater sky130 with Cadence ADE Explorer and Spectre, for a 12-bit, 10&nbsp;kS/s ADC with a ±1.8&nbsp;V differential input.</p>
-                    <div class="wip-stats">
-                        <div class="wip-stat"><strong>&asymp;&nbsp;92&nbsp;dB</strong><span>SNDR, about 15 effective bits (ideal 12-bit: 74&nbsp;dB)</span></div>
-                        <div class="wip-stat"><strong>0.5&nbsp;/&nbsp;0.30&nbsp;&micro;m</strong><span>Final W/L of the main switch NM2</span></div>
-                        <div class="wip-stat"><strong>10.4&nbsp;pA</strong><span>Worst leakage, 6&times; under the 61&nbsp;pA limit</span></div>
-                        <div class="wip-stat"><strong>6.91&nbsp;k&Omega;</strong><span>Worst R<sub>on</sub>, 10&times; under the 67&nbsp;k&Omega; limit</span></div>
+            <div class="modal-inner-container myc-page fg-page">
+                <!-- Hero -->
+                <section class="myc-hero">
+                    <div class="myc-hero-photo fg-hero-photo" onclick="openImageModal('assets/img/projects/sar-adc/caesar-wearable.jpg')">
+                        <img src="assets/img/projects/sar-adc/caesar-wearable.jpg" alt="Concept render of the CaeSAR wearable on a wrist">
                     </div>
-                    <ul class="wip-bullets">
-                        <li><b>Set the limits:</b> each error had to stay under &frac12;&nbsp;LSB (0.44&nbsp;mV). Settling 9&tau; in the 7.7&nbsp;&micro;s track gave R<sub>on</sub>&nbsp;&le;&nbsp;67&nbsp;k&Omega;, and droop over the 92&nbsp;&micro;s hold gave leakage &le;&nbsp;61&nbsp;pA.</li>
-                        <li><b>Sized the switch:</b> the first pass had ~85&times; more speed than needed, so I traded it for leakage. Doubling L to 300&nbsp;nm cut hot leakage from 57.7 to 12.3&nbsp;pA, and halving W lowered leakage and charge injection further.</li>
-                        <li><b>Debugged the first run:</b> the switch never turned on. The netlist showed a case-sensitive &ldquo;vdd&rdquo; label split from the VDD pin and a floating PM0 gate; fixing both made it track and hold.</li>
-                        <li><b>Fixed a corner failure:</b> at the fast-slow, 85&nbsp;&deg;C corner, ~30&nbsp;nA of leakage drained the bootstrap (HD2 &minus;52&nbsp;dBc). A 5&times; larger C0 and 300&nbsp;nm helper devices restored a flat 1.79&nbsp;V gate drive and HD2 of &minus;93.6&nbsp;dBc.</li>
-                        <li><b>Verified differential:</b> two cells driven with opposite sines cancel HD2 to below &minus;145&nbsp;dBc, leaving HD3 &le;&nbsp;&minus;100&nbsp;dBc at the fastest input.</li>
-                    </ul>
-                </div>
-                <div class="wip-progress">
-                    <h2><i class="fas fa-camera"></i> Simulation Snapshots</h2>
-                    <div class="wip-progress-grid">
-                        <figure><img src="assets/img/projects/sar-adc/sh-final-circuit.png" alt="Final sized bootstrapped switch circuit" onclick="openImageModal(this.src)"><figcaption>Final sized bootstrapped switch (W/L in &micro;m)</figcaption></figure>
-                        <figure><img src="assets/img/projects/sar-adc/sim-sine-sampling.jpg" alt="Transient simulation of the S&amp;H sampling a sine" onclick="openImageModal(this.src)"><figcaption>Transient: vout holds a flat sample of the sine every 100&nbsp;&micro;s</figcaption></figure>
-                        <figure><img src="assets/img/projects/sar-adc/sim-fft.jpg" alt="FFT of the sampled output" onclick="openImageModal(this.src)"><figcaption>FFT of 64 samples: HD2 &asymp; &minus;95&nbsp;dB, HD3 &asymp; &minus;120&nbsp;dB</figcaption></figure>
-                        <figure><img src="assets/img/projects/sar-adc/sim-corner-leak.jpg" alt="Bootstrap gate voltage sagging at the fs 85 C corner" onclick="openImageModal(this.src)"><figcaption>Corner bug: bootstrap gate sags 1&nbsp;V at fs, 85&nbsp;&deg;C (before the fix)</figcaption></figure>
-                        <figure><img src="assets/img/projects/sar-adc/sim-differential.jpg" alt="Differential input and sampled output" onclick="openImageModal(this.src)"><figcaption>Differential S&amp;H at 1.09 and 4.84&nbsp;kHz inputs</figcaption></figure>
-                        <figure><img src="assets/img/projects/sar-adc/cadence-schematic.png" alt="Cadence Virtuoso sky130 schematic" onclick="openImageModal(this.src)"><figcaption>sky130 schematic in Virtuoso, before sizing</figcaption></figure>
+                    <div class="myc-hero-text">
+                        <div class="myc-logo-plaque fg-plaque"><img src="assets/img/projects/sar-adc/caesar-logo.jpg" alt="CaeSAR: Heat to Health Insights"></div>
+                        <h1 class="myc-title">CaeSAR</h1>
+                        <div class="myc-tagline">Wearable Body-Temperature Chip</div>
+                        <div class="myc-role">Analog Designer &middot; Sample-and-Hold for the 12-bit SAR ADC<br>Forge Silicon Design Team &middot; Fall 2026</div>
+                        <div class="wip-backers myc-chips">
+                            <span class="wip-backed"><i class="fas fa-microchip"></i> SkyWater <strong>sky130</strong></span>
+                            <span class="wip-backed"><i class="fas fa-wave-square"></i> Cadence Virtuoso &amp; Spectre</span>
+                            <span class="wip-backed"><i class="fas fa-users"></i> 10-person team</span>
+                        </div>
                     </div>
-                    <p class="wip-credit">Topology adapted from M. Aldacher&rsquo;s <a href="https://github.com/muhammadaldacher/Analog-Design-of-Asynchronous-SAR-ADC" target="_blank" rel="noopener">asynchronous SAR ADC</a> reference design, rebuilt in sky130.</p>
-                </div>
-                <div><span class="wip-footnote"><i class="fas fa-camera"></i> Will add more details and pictures with time</span></div>
+                </section>
+
+                <!-- Overview -->
+                <section class="myc-section">
+                    <h3 class="modal-subtitle">Project Overview</h3>
+                    <p class="modal-text">Athletes, and people who work in the heat like construction crews, need to know their core body temperature before heat stress becomes dangerous. Clinical zero-heat-flux monitors are accurate but cost around $1,900, while consumer wearables (around $300) only estimate it. Forge's silicon team designed CaeSAR, a fully integrated wearable chip. It puts a zero-heat-flux dual temperature sensor, a 12-bit SAR ADC, and a wireless modem on one die, so a phone app can track temperature and send early warnings with no off-the-shelf parts.</p>
+                    <div class="myc-stats">
+                        <div class="myc-stat"><strong>&asymp;&nbsp;92&nbsp;dB</strong><span>S&amp;H SNDR, about 15 effective bits</span></div>
+                        <div class="myc-stat"><strong>12-bit</strong><span>SAR ADC at 10&nbsp;kS/s</span></div>
+                        <div class="myc-stat"><strong>&plusmn;1.8&nbsp;V</strong><span>Differential input, 0.88&nbsp;mV LSB</span></div>
+                        <div class="myc-stat"><strong>12.8&nbsp;pF</strong><span>CDAC load per side</span></div>
+                        <div class="myc-stat"><strong>10.4&nbsp;pA</strong><span>Worst leakage, 6&times; under the limit</span></div>
+                        <div class="myc-stat"><strong>6.91&nbsp;k&Omega;</strong><span>Worst R<sub>on</sub>, 10&times; under the limit</span></div>
+                    </div>
+                </section>
+
+                <!-- How it works -->
+                <section class="myc-section">
+                    <h3 class="modal-subtitle">How It Works</h3>
+                    <figure class="rg-diagram" onclick="openImageModal('assets/img/projects/sar-adc/signal-chain.jpg')">
+                        <img src="assets/img/projects/sar-adc/signal-chain.jpg" alt="CaeSAR signal chain: temperature sensor, 12-bit SAR ADC, and wireless modem on chip, then mobile app and alert">
+                        <figcaption>Signal chain: everything inside the dashed box is on the chip</figcaption>
+                    </figure>
+                    <div class="myc-features">
+                        <div class="myc-feature"><i class="fas fa-temperature-half"></i><h4>Sense</h4><p>A zero-heat-flux dual temperature sensor measures core body temperature and cancels out the variation in skin resistance that throws off normal wearables.</p></div>
+                        <div class="myc-feature"><i class="fas fa-wave-square"></i><h4>Digitize</h4><p>A 12-bit SAR ADC converts the sensor voltage to a code one bit at a time. My sample-and-hold freezes the input so that conversion is accurate.</p></div>
+                        <div class="myc-feature"><i class="fas fa-wifi"></i><h4>Transmit</h4><p>An on-chip wireless modem sends the readings to the user's phone.</p></div>
+                        <div class="myc-feature"><i class="fas fa-bell"></i><h4>Alert</h4><p>The mobile app analyzes the trend and warns the athlete or worker early, before they overheat.</p></div>
+                    </div>
+                </section>
+
+                <!-- My role -->
+                <section class="myc-section">
+                    <h3 class="modal-subtitle">My Role: The Sample-and-Hold</h3>
+                    <p class="modal-text">The S&amp;H tracks the input, then holds it frozen while the SAR decides each of the 12 bits. Any error in the held voltage becomes a wrong output code, so every error had to stay under &frac12;&nbsp;LSB (0.44&nbsp;mV).</p>
+
+                    <div class="project-detail-section myc-detail">
+                        <div class="detail-image wide"><img src="assets/img/projects/sar-adc/sh-final-circuit.png" class="project-detail-img myc-photo fit" alt="Final sized bootstrapped switch circuit" onclick="openImageModal(this.src)"></div>
+                        <div class="detail-text">
+                            <h4 class="myc-detail-title"><i class="fas fa-diagram-project"></i> Bootstrapped Switch</h4>
+                            <p>Rebuilt a reference bootstrapped switch in sky130. Bootstrapping keeps V<sub>GS</sub> &asymp; V<sub>DD</sub>, so R<sub>on</sub> stays flat across the 0&ndash;1.8&nbsp;V input. I also fixed the topology: I rewired NM1's gate so bootstrapping no longer failed above ~1.2&nbsp;V, and removed PM2 because it added signal-dependent R<sub>on</sub> and injection.</p>
+                        </div>
+                    </div>
+
+                    <div class="project-detail-section reverse myc-detail">
+                        <div class="detail-image fg-chart-wrap">
+                            <div class="fg-chart" role="img" aria-label="Hot leakage at ff, 85 C versus channel length: 57.7 pA at 150 nm, 12.3 pA at 300 nm, 10.2 pA at 500 nm, limit 61 pA">
+                                <div class="fg-chart-title">Hot leakage (ff, 85&nbsp;&deg;C) vs. L</div>
+                                <div class="fg-chart-plot">
+                                    <div class="fg-limit" style="bottom: 87%;"><span>61&nbsp;pA limit</span></div>
+                                    <div class="fg-bar" style="height: 82%;"><b>57.7</b></div>
+                                    <div class="fg-bar pick" style="height: 17.6%;"><b>12.3</b></div>
+                                    <div class="fg-bar" style="height: 14.6%;"><b>10.2</b></div>
+                                </div>
+                                <div class="fg-chart-x"><span>150&nbsp;nm</span><span>300&nbsp;nm</span><span>500&nbsp;nm</span></div>
+                            </div>
+                        </div>
+                        <div class="detail-text">
+                            <h4 class="myc-detail-title"><i class="fas fa-ruler-combined"></i> Sizing the Switch</h4>
+                            <p>Derived the limits from the timing. Settling 9&tau; in the 7.7&nbsp;&micro;s track gives R<sub>on</sub>&nbsp;&le;&nbsp;67&nbsp;k&Omega;, and droop over the 92&nbsp;&micro;s hold gives leakage &le;&nbsp;61&nbsp;pA. The first pass was ~85&times; faster than needed, so I traded speed for leakage. Doubling L to 300&nbsp;nm cut hot leakage 4.7&times;, and halving W to 0.5&nbsp;&micro;m lowered leakage and charge injection further.</p>
+                        </div>
+                    </div>
+
+                    <div class="project-detail-section myc-detail">
+                        <div class="detail-image wide"><img src="assets/img/projects/sar-adc/sim-corner-leak.jpg" class="project-detail-img myc-photo fit" alt="Bootstrap gate voltage sagging at the fs 85 C corner" onclick="openImageModal(this.src)"></div>
+                        <div class="detail-text">
+                            <h4 class="myc-detail-title"><i class="fas fa-bug"></i> Debugging &amp; a Corner Failure</h4>
+                            <p>On the first run the switch never turned on. The netlist showed a case-sensitive &ldquo;vdd&rdquo; label split from the VDD pin, plus a floating PM0 gate. At the fast-slow, 85&nbsp;&deg;C corner, ~30&nbsp;nA of leakage drained the bootstrap and HD2 rose to &minus;52&nbsp;dBc. A 5&times; larger C0 and 300&nbsp;nm helper devices restored a flat 1.79&nbsp;V gate drive and HD2 of &minus;93.6&nbsp;dBc.</p>
+                        </div>
+                    </div>
+
+                    <div class="project-detail-section reverse myc-detail">
+                        <div class="detail-image wide"><img src="assets/img/projects/sar-adc/sim-fft.jpg" class="project-detail-img myc-photo fit" alt="FFT of the sampled output" onclick="openImageModal(this.src)"></div>
+                        <div class="detail-text">
+                            <h4 class="myc-detail-title"><i class="fas fa-chart-column"></i> Full Verification</h4>
+                            <p>Tested the full S&amp;H with DC, sine, and fastest-allowed inputs across process corners using coherent-sampling FFTs. Running two cells differentially cancels HD2 to below &minus;145&nbsp;dBc. Including kT/C noise, the SNDR is &asymp;&nbsp;92&nbsp;dB, about 15 effective bits, well above the 74&nbsp;dB an ideal 12-bit ADC needs.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Scorecard -->
+                <section class="myc-section">
+                    <h3 class="modal-subtitle">Sample-and-Hold Scorecard</h3>
+                    <div class="fg-table-wrap">
+                        <table class="fg-table">
+                            <thead><tr><th>Check</th><th>Result</th><th>Target</th><th></th></tr></thead>
+                            <tbody>
+                                <tr><td>Bootstrap gate drive</td><td>&asymp; 1.79&nbsp;V, all corners</td><td>flat &asymp; 1.8&nbsp;V</td><td><span class="fg-pass">Pass</span></td></tr>
+                                <tr><td>Tracking error (DC)</td><td>a few nV</td><td>&lt; 0.44&nbsp;mV</td><td><span class="fg-pass">Pass</span></td></tr>
+                                <tr><td>Droop over hold</td><td>5&ndash;15&nbsp;&micro;V</td><td>&lt; 0.44&nbsp;mV</td><td><span class="fg-pass">Pass</span></td></tr>
+                                <tr><td>Charge injection</td><td>70&ndash;100&nbsp;&micro;V, mostly offset</td><td>&lt; 0.44&nbsp;mV</td><td><span class="fg-pass">Pass</span></td></tr>
+                                <tr><td>Single-ended, 4.84&nbsp;kHz</td><td>HD2 &minus;80.7, HD3 &minus;100&nbsp;dBc</td><td>&le; &minus;80&nbsp;dBc</td><td><span class="fg-pass">Pass</span></td></tr>
+                                <tr><td>Differential</td><td>HD2 &lt; &minus;145, HD3 &le; &minus;100&nbsp;dBc</td><td>&le; &minus;80&nbsp;dBc</td><td><span class="fg-pass">Pass</span></td></tr>
+                                <tr><td>SNDR estimate</td><td>&asymp; 92&nbsp;dB (&asymp; 15 bits)</td><td>&gt; 80&nbsp;dB</td><td><span class="fg-pass">Pass</span></td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+
+                <!-- Gallery -->
+                <section class="myc-section">
+                    <h3 class="modal-subtitle">Simulations &amp; Chip</h3>
+                    <div class="myc-eda">
+                        <figure class="myc-eda-wide"><img src="assets/img/projects/sar-adc/sim-sine-sampling.jpg" alt="Transient simulation of the S&amp;H sampling a sine" onclick="openImageModal(this.src)"><figcaption>Transient: each flat step is one held sample of the sine</figcaption></figure>
+                        <figure class="myc-eda-wide"><img src="assets/img/projects/sar-adc/sim-differential.jpg" alt="Differential input and sampled output" onclick="openImageModal(this.src)"><figcaption>Differential S&amp;H at 1.09 and 4.84&nbsp;kHz inputs</figcaption></figure>
+                        <figure class="myc-eda-wide"><img src="assets/img/projects/sar-adc/cadence-schematic.png" alt="Cadence Virtuoso sky130 schematic" onclick="openImageModal(this.src)"><figcaption>My sky130 schematic in Virtuoso, before sizing</figcaption></figure>
+                        <figure class="myc-eda-wide"><img src="assets/img/projects/sar-adc/chip-layout.jpg" alt="CaeSAR chip layout" onclick="openImageModal(this.src)"><figcaption>The team's CaeSAR chip layout</figcaption></figure>
+                    </div>
+                </section>
+
+                <!-- Showcase & next steps -->
+                <section class="myc-section">
+                    <h3 class="modal-subtitle">Showcase &amp; Next Steps</h3>
+                    <figure class="fg-team" onclick="openImageModal('assets/img/projects/sar-adc/team-showcase.jpg')">
+                        <img src="assets/img/projects/sar-adc/team-showcase.jpg" alt="The Forge silicon team at the showcase">
+                        <figcaption>The silicon team at the Forge showcase</figcaption>
+                    </figure>
+                    <div class="myc-features fg-next">
+                        <div class="myc-feature"><i class="fas fa-industry"></i><h4>Tapeout</h4><p>Tape out through ChipFoundry.io, with cost driven by the total die area.</p></div>
+                        <div class="myc-feature"><i class="fas fa-microscope"></i><h4>Post-Silicon Validation</h4><p>Package the returned dies and debug them on the bench.</p></div>
+                        <div class="myc-feature"><i class="fas fa-clock"></i><h4>Wearable Hardware</h4><p>Design a custom PCB and a wearable enclosure around the chip.</p></div>
+                    </div>
+                    <p class="wip-credit">S&amp;H topology adapted from M. Aldacher&rsquo;s <a href="https://github.com/muhammadaldacher/Analog-Design-of-Asynchronous-SAR-ADC" target="_blank" rel="noopener">asynchronous SAR ADC</a> reference design, rebuilt in sky130.</p>
+                </section>
             </div>
         </div>
 
@@ -1418,7 +1549,7 @@
         const projectModal = document.getElementById('project-modal');
         const modalBodyContent = document.getElementById('modal-body-content');
         /* Projects that open in the small work-in-progress popup instead of the full page */
-        const WIP_PROJECTS = ['silicon'];
+        const WIP_PROJECTS = [];
         /* Changes every page load, so browsers can't serve a stale cached resume.pdf */
         const ASSET_VERSION = Date.now();
         function openProject(projectId, updateUrl = true) {
