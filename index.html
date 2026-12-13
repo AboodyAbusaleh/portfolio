@@ -306,6 +306,10 @@
         body.dark-mode .fg-page .myc-tagline, body.dark-mode .fg-page .myc-feature i, body.dark-mode .fg-page .myc-detail-title i { color: #f6995c; }
         .myc-hero-photo.fg-hero-photo { aspect-ratio: 514 / 509; }
         .myc-logo-plaque.fg-plaque { background: #f4ecdc; padding: 8px; }
+        .myc-logo-plaque.rg-plaque { background: #0f1438; padding: 6px; }
+        .myc-logo-plaque.rg-plaque img { width: 240px; border-radius: 10px; }
+        .myc-card-logo.fg-card-logo { background: #f4ecdc; }
+        .myc-card-logo.rg-card-logo { background: #0f1438; }
         .myc-logo-plaque.fg-plaque img { width: 150px; border-radius: 10px; }
         .fg-chart-wrap { align-items: stretch; }
         .fg-chart { width: 100%; background: #fff; border-radius: 14px; padding: 14px 14px 10px; display: flex; flex-direction: column; color: #334155; }
@@ -681,7 +685,7 @@
                     <i class="fas fa-chevron-right" style="color: var(--text-secondary);"></i>
                 </div>
                 <div class="project-card fade-in-card" onclick="openProject('silicon')">
-                    <div class="project-visual"><i class="fas fa-microchip"></i></div>
+                    <div class="project-visual myc-card-logo fg-card-logo"><img src="assets/img/projects/sar-adc/logo-mark-sm.jpg" alt="CaeSAR logo"></div>
                     <div class="project-content">
                         <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 5px;"><h3 style="margin: 0;">CaeSAR: Wearable Temperature Chip</h3></div>
                         <p>Designed and verified the bootstrapped sample-and-hold for the 12-bit SAR ADC in a wearable chip that tracks body temperature for athletes and workers in the heat (&asymp;&nbsp;92&nbsp;dB SNDR in sky130).</p>
@@ -689,7 +693,7 @@
                     <i class="fas fa-chevron-right" style="color: var(--text-secondary);"></i>
                 </div>
                 <div class="project-card fade-in-card" onclick="openProject('river')">
-                    <div class="project-visual"><i class="fas fa-water"></i></div>
+                    <div class="project-visual myc-card-logo rg-card-logo"><img src="assets/img/projects/river/logo-mark-sm.jpg" alt="River Gauge logo"></div>
                     <div class="project-content"><h3>River Gauge</h3><p>Low-cost, battery-powered flood gauge for rural Maine rivers that sends water levels over LoRa to a public dashboard. I designed the nRF54L15 MCU subsystem.</p></div>
                     <i class="fas fa-chevron-right" style="color: var(--text-secondary);"></i>
                 </div>
@@ -1329,6 +1333,7 @@
                         <img src="assets/img/projects/river/field-install.jpg" alt="The River Gauge frame and electronics enclosure set up on a riverbank">
                     </div>
                     <div class="myc-hero-text">
+                        <div class="myc-logo-plaque rg-plaque"><img src="assets/img/projects/river/logo.jpg" alt="River Gauge"></div>
                         <h1 class="myc-title">River Gauge</h1>
                         <div class="myc-tagline">Low-Power LoRa Flood Monitoring</div>
                         <div class="myc-role">Hardware Engineer &middot; MCU Subsystem<br>Generate Product Development Studio &middot; Jan &ndash; Apr 2026</div>
